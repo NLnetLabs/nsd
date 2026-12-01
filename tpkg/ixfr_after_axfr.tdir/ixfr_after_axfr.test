@@ -1,0 +1,20 @@
+# #-- ixfr_after_axfr.test --#
+# source the master var file when it's there
+[ -f ../.tpkg.var.master ] && source ../.tpkg.var.master
+# use .tpkg.var.test for in test variable passing
+[ -f .tpkg.var.test ] && source .tpkg.var.test
+. ../common.sh
+
+ldns-notify -z example.com. -s 2 -p $TPKG_PORT 127.0.0.1 > ldns-notify.log 2>&1
+if ! wait_for_soa_serial example.com. 2 127.0.0.1 $TPKG_PORT 5; then
+	cat nsd.log
+	cat testns.log
+	exit 1
+fi
+ldns-notify -z example.com. -s 3 -p $TPKG_PORT 127.0.0.1 > ldns-notify.log 2>&1
+if ! wait_for_soa_serial example.com. 3 127.0.0.1 $TPKG_PORT 5; then
+	cat nsd.log
+	cat testns.log
+	exit 1
+fi
+

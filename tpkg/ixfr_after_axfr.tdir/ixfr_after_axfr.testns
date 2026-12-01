@@ -1,0 +1,17 @@
+$ORIGIN example.com.
+$TTL 3600
+
+# Initial zone
+
+ENTRY_BEGIN
+MATCH opcode qtype qname
+REPLY QUERY NOERROR
+ADJUST copy_id
+SECTION QUESTION
+@ IN AXFR
+SECTION ANSWER
+@ SOA ns root 1 3600 28800 2419200 3600
+  NS  192.0.2.53
+  TXT "A record"
+  SOA ns root 1 3600 28800 2419200 3600
+ENTRY_END
