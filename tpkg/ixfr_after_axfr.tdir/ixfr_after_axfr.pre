@@ -1,0 +1,38 @@
+# #-- ixfr_after_axfr.pre--#
+# source the master var file when it's there
+[ -f ../.tpkg.var.master ] && source ../.tpkg.var.master
+# use .tpkg.var.test for in test variable passing
+[ -f .tpkg.var.test ] && source .tpkg.var.test
+. ../common.sh
+
+get_random_port 2
+TPKG_PORT=$RND_PORT
+TESTNS_PORT=`expr $RND_PORT + 1`
+PRE="../.."
+TPKG_NSD="$PRE/nsd"
+
+sed -e "s/@TESTNS_PORT@/${TESTNS_PORT}/" < ixfr_after_axfr.conf.in > edit.conf
+
+echo $LDNS_TESTNS
+get_ldns_testns
+$LDNS_TESTNS -p ${TESTNS_PORT} ixfr_after_axfr.testns >testns.log 2>&1 &
+TESTNS_PID=$!
+wait_ldns_testns_up testns.log
+echo "$LDNS_TESTNS started"
+
+# share the vars
+echo "export TPKG_PORT=$TPKG_PORT" >> .tpkg.var.test
+echo "export TESTNS_PORT=$TESTNS_PORT" >> .tpkg.var.test
+
+$TPKG_NSD -c edit.conf -p $TPKG_PORT
+wait_nsd_up nsd.log
+wait_logfile nsd.log " is updated to 1" 2
+echo "$TPKG_NSD started and example.com. loaded"
+
+kill_pid $TESTNS_PID
+$LDNS_TESTNS -p ${TESTNS_PORT} ixfr_after_axfr.testns2 >testns2.log 2>&1 &
+TESTNS_PID=$!
+echo "export TESTNS_PID=$TESTNS_PID" >> .tpkg.var.test
+wait_ldns_testns_up testns2.log
+echo "$LDNS_TESTNS restarted"
+

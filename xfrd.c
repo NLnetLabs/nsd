@@ -963,7 +963,7 @@ xfrd_process_soa_info_task(struct task_list_d* task)
 		if(hint == soainfo_gone && !soa_ptr) {
 			if(xfr_was_ixfr) {
 				/* Attempt without IXFR, maybe AXFR works. */
-				xfrd_disable_ixfr(zone);
+				zone->soa_disk_acquired = 0;
 				xfrd_set_zone_state(zone, xfrd_zone_refreshing);
 				xfrd_set_refresh_now(zone);
 				break;
