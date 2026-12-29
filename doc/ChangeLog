@@ -1,3 +1,8 @@
+29 December 2026: Wouter
+	- Fix for #547: zonelist opened read-write before privilege
+	  drop. NSD now opens the zonelist file with the userid that
+	  is configured, instead of with the starting userid.
+
 20 November 2026: Wouter
 	- Fix man page for VERIFY_IP_ADDRESS and VERIFY_IP_ADDRESSES.
 

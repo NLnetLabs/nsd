@@ -8,6 +8,9 @@ BUG FIXES:
 	- Fix leaked tcp usage counter if no free buffer can be found
 	  for secondary transfer.
 	- Fix man page for VERIFY_IP_ADDRESS and VERIFY_IP_ADDRESSES.
+	- Fix for #547: zonelist opened read-write before privilege
+	  drop. NSD now opens the zonelist file with the userid that
+	  is configured, instead of with the starting userid.
 
 4.15.4
 ================

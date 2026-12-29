@@ -1064,10 +1064,6 @@ main(int argc, char *argv[])
 	if(!parse_options_file(nsd.options, configfile, NULL, NULL, NULL)) {
 		error("could not read config: %s\n", configfile);
 	}
-	if(!parse_zone_list_file(nsd.options)) {
-		error("could not read zonelist file %s\n",
-			nsd.options->zonelistfile);
-	}
 	if(nsd.options->do_ip4 && !nsd.options->do_ip6) {
 		hints.ai_family = AF_INET;
 	}
@@ -1711,6 +1707,12 @@ main(int argc, char *argv[])
 	}
 #endif /* HAVE_GETPWNAM */
 
+	/* Read the zonelistfile now that the user id is set. This is then
+	 * the same uid as it has after compaction recreates it. */
+	if(!parse_zone_list_file(nsd.options)) {
+		error("could not read zonelist file %s\n",
+			nsd.options->zonelistfile);
+	}
 	xfrd_make_tempdir(&nsd);
 #ifdef USE_ZONE_STATS
 	options_zonestatnames_create(nsd.options);
