@@ -11,6 +11,8 @@ BUG FIXES:
 	- Fix for #547: zonelist opened read-write before privilege
 	  drop. NSD now opens the zonelist file with the userid that
 	  is configured, instead of with the starting userid.
+	- Merge #519 from bilias: CI: run apt-get update before
+	  installing packages.
 
 4.15.4
 ================
