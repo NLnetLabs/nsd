@@ -39,6 +39,16 @@ This gives you a compiled and running version of NSD ready to :doc:`be
 configured<configuration>`.
 
 
+openSUSE
+********
+
+Installing NSD with the built-in package manager should be as easy as:
+
+.. code-block:: bash
+
+    sudo zypper install nsd
+
+
 Building from source
 ====================
 
@@ -110,6 +120,18 @@ the machine.
 
 We now have fully compiled and installed version of NSD, and can continue
 to testing it.
+
+
+openSUSE
+********
+
+On openSUSE, the dependencies are installed with:
+
+.. code-block:: bash
+
+    sudo zypper install -y gcc gcc-c++ make libopenssl-devel libevent-devel bison flex
+
+The remaining steps are the same as for Ubuntu above.
 
 
 Testing
